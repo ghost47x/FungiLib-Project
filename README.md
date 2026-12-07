@@ -142,3 +142,5 @@ Other contributors developed and refined the specimen data model, interface, doc
 
 Completed academic collaboration. Portfolio documentation and a credential-free demonstration mode are maintained separately from the original submission. The initial portfolio demo was launched locally and basic search was verified by Jonathan. The enhanced demo was launched locally, built successfully, and deployed to GitHub Pages. Jonathan confirmed that the public site opens. Full feature-by-feature testing has not yet been recorded. Dependency review, authorization hardening and automated testing remain possible future improvements.
 
+
+<img width="1266" height="878" alt="fungilib-demo" src="https://github.com/user-attachments/assets/c9ce45ac-e365-4fb6-a60b-02e93ea8ca62" />
