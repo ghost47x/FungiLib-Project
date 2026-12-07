@@ -3,13 +3,31 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import SpecimenGrid from "../components/SpecimenGrid";
 
+// Portfolio-only fixtures: invented specimen records, not laboratory data.
+const DEMO_MODE = import.meta.env.MODE === "demo";
+const DEMO_ITEMS = [
+    ["Field mushroom", "Agaricus campestris"],
+    ["Oyster mushroom", "Pleurotus ostreatus"],
+    ["Shiitake", "Lentinula edodes"],
+    ["Turkey tail", "Trametes versicolor"],
+    ["Lion's mane", "Hericium erinaceus"],
+    ["Fly agaric", "Amanita muscaria"],
+    ["Common ink cap", "Coprinopsis atramentaria"],
+    ["Wood ear", "Auricularia auricula-judae"],
+].map(([commonName, scientificName], index) => ({
+    id: `demo-${index + 1}`,
+    taxonomy: { commonName, scientificName },
+    ecology: { images: [] },
+}));
+
 export default function Home() {
-    const [items, setItems] = useState([]);
+    const [items, setItems] = useState(DEMO_MODE ? DEMO_ITEMS : []);
     const [query, setQuery] = useState("");
-    const [status, setStatus] = useState("loading");
+    const [status, setStatus] = useState(DEMO_MODE ? "done" : "loading");
     const [error, setError] = useState("");
 
     useEffect(() => {
+        if (DEMO_MODE) return;
         async function load() {
             try {
                 setStatus("loading");
@@ -41,6 +59,11 @@ export default function Home() {
     return (
         <div className="min-h-screen bg-white text-zinc-900">
             <Navbar />
+            {DEMO_MODE && (
+                <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center text-sm text-amber-900" role="status">
+                    Portfolio demo · Fictional specimen records · Read-only · No Firebase connection
+                </div>
+            )}
             <Hero query={query} setQuery={setQuery} />
 
             {status === "loading" && (
@@ -54,7 +77,11 @@ export default function Home() {
                 </div>
             )}
 
-            {status === "done" && <SpecimenGrid items={filtered.slice(0, 12)} />}
+            {status === "done" && (filtered.length > 0 ? (
+                <SpecimenGrid items={filtered.slice(0, 12)} />
+            ) : (
+                <p className="mx-auto max-w-6xl px-4 py-10 text-center text-zinc-600">No matching specimens.</p>
+            ))}
         </div>
     );
 }
