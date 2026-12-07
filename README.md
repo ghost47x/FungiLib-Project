@@ -2,6 +2,8 @@
 
 A collaborative university project exploring digital cataloging and management of fungal specimens through a full-stack web application.
 
+The original project proposal aimed to digitize the paper-based herbarium maintained by the Mycology Laboratory at the Faculty of Exact and Natural Sciences (FACEN–UNA), making scientific specimen information easier to preserve, search and access. Mobile field collection, offline synchronization and GPS capture were proposed goals and are not claimed as implemented here.
+
 FungiLib combines a searchable React specimen catalog with an Express REST API and Firebase-backed storage. The project is a completed academic prototype, not a production service.
 
 ## Features
@@ -61,6 +63,21 @@ The create and update routes accept an optional image upload field named `images
 
 **Security notice:** This is an academic prototype. Authentication middleware exists but is not currently enforced by the specimen routes. Do not expose the backend to the public internet or connect it to a shared or production database without authorization checks and upload restrictions.
 
+## Portfolio demo (no Firebase required)
+
+The portfolio branch includes an optional read-only demo using eight fictional specimen records with common and scientific names. It does not contact the original database or display laboratory images. Search works against the local fixtures; advanced search and other proposed workflows are not included in the demo.
+
+```bash
+git clone --branch portfolio/documentation https://github.com/ghost47x/FungiLib-Project.git FungiLib-portfolio
+cd FungiLib-portfolio/frontend
+npm ci
+npm run dev -- --mode demo
+```
+
+Open the URL printed by Vite. A banner identifies the demo and its fictional records. A standard frontend launch without `--mode demo` retains the original API-based behavior.
+
+To build a static demo bundle: `npm run build -- --mode demo`.
+
 ## Local development
 
 These instructions are based on the repository configuration and have not yet been verified with a fresh installation.
@@ -117,5 +134,5 @@ Other contributors developed and refined the specimen data model, interface, doc
 
 ## Project status
 
-Completed academic collaboration. Portfolio documentation is being prepared separately from the original submission. Local setup verification, dependency review, authorization hardening and automated testing remain possible future improvements.
+Completed academic collaboration. Portfolio documentation and a credential-free demonstration mode are maintained separately from the original submission. Local setup verification, dependency review, authorization hardening and automated testing remain possible future improvements.
 
