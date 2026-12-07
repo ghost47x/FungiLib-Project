@@ -65,7 +65,7 @@ The create and update routes accept an optional image upload field named `images
 
 ## Portfolio demo (no Firebase required)
 
-The portfolio branch includes an optional read-only demo using eight fictional specimen records with common and scientific names. It does not contact the original database or display laboratory images. Search works against the local fixtures; advanced search and other proposed workflows are not included in the demo.
+The portfolio branch includes an optional read-only demo using eight fictional specimen records with common and scientific names. It does not contact the original database or display laboratory images. The post-project demo includes common/scientific name filters, alphabetical sorting, result counts, reset controls, expandable record details and generic mushroom illustrations (not species-identification images). The original API-based interface is retained for normal mode. Mobile collection, authentication enforcement and editing workflows are not implemented by this demo.
 
 ```bash
 git clone --branch portfolio/documentation https://github.com/ghost47x/FungiLib-Project.git FungiLib-portfolio
@@ -134,5 +134,5 @@ Other contributors developed and refined the specimen data model, interface, doc
 
 ## Project status
 
-Completed academic collaboration. Portfolio documentation and a credential-free demonstration mode are maintained separately from the original submission. Local setup verification, dependency review, authorization hardening and automated testing remain possible future improvements.
+Completed academic collaboration. Portfolio documentation and a credential-free demonstration mode are maintained separately from the original submission. The initial portfolio demo was launched locally and basic search was verified by Jonathan. The enhanced demo still requires a fresh local smoke test and build. Dependency review, authorization hardening and automated testing remain possible future improvements.
 
