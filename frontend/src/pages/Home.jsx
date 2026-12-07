@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Navbar from "../components/Navbar";
+import DemoCatalog from "../components/DemoCatalog";
 import Hero from "../components/Hero";
 import SpecimenGrid from "../components/SpecimenGrid";
 
@@ -56,14 +57,11 @@ export default function Home() {
         });
     }, [items, query]);
 
+    if (DEMO_MODE) return <DemoCatalog items={items} query={query} setQuery={setQuery} />;
+
     return (
         <div className="min-h-screen bg-white text-zinc-900">
             <Navbar />
-            {DEMO_MODE && (
-                <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center text-sm text-amber-900" role="status">
-                    Portfolio demo · Fictional specimen records · Read-only · No Firebase connection
-                </div>
-            )}
             <Hero query={query} setQuery={setQuery} />
 
             {status === "loading" && (
